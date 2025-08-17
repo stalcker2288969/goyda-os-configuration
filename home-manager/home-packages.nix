@@ -4,6 +4,7 @@
   home.packages = with pkgs; [
     # VPN
     amnezia-vpn
+    protonvpn-gui
 
     # Desktop apps
     anki
@@ -15,6 +16,10 @@
     teams-for-linux
     discord
     telegram-desktop
+    prismlauncher
+    zed-editor
+    qtox
+    #unityhub
     #vesktop
     wofi
 

@@ -12,6 +12,7 @@
     slurp
     swaybg
     dunst
+    networkmanagerapplet
     libsForQt5.xwaylandvideobridge
     libnotify
     xdg-desktop-portal-hyprland

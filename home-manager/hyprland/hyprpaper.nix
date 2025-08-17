@@ -16,4 +16,3 @@ in {
     wallpaper = ,${wallpaperPath}
   '';
 }
-

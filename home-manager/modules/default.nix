@@ -8,5 +8,6 @@
     ./vscode.nix
     ./fish.nix
     ./neovim.nix
+    #./flatpak-config.nix
   ];
 }

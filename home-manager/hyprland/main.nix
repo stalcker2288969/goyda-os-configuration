@@ -32,6 +32,9 @@
         "nm-applet"
         "kitty"
         "hyprpaper"
+        "[workspace 3 silent] firefox"
+        "[workspace 4 silent] telegram-desktop"
+        "nwg-dock-hyprland"
         #"swaybg -i ~/wallpapers/wallpaper.jpg" # если есть обои
       ];
 
