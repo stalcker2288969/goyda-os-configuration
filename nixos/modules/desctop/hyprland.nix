@@ -1,22 +1,35 @@
 { config, pkgs, ... }: {
-  programs.hyprland.enable = true;
-
+  programs.hyprland = {
+    enable = true;
+    withUWSM = false;
+  };
+  
   environment.systemPackages = with pkgs; [
-    hyprland
-    waybar
+    # базовое окружение
     kitty
     nautilus
-    rofi-wayland
+    wofi
     wl-clipboard
     grim
     slurp
     swaybg
-    dunst
     networkmanagerapplet
-    libsForQt5.xwaylandvideobridge
     libnotify
     xdg-desktop-portal-hyprland
     xdg-desktop-portal-gtk
+
+    # обязательные зависимости для HyprPanel
+    wireplumber
+    libgtop
+    bluez
+    bluez-tools
+    networkmanager
+    dart-sass
+    upower
+    gvfs
+    gtksourceview3
+    libsoup_3
+    brightnessctl
   ];
 
   xdg.portal = {
@@ -37,7 +50,5 @@
   };
 
   # Включение аппаратного ускорения (если доступно)
-  hardware.opengl = {
-    enable = true;
-  };
+  hardware.graphics.enable = true;
 }

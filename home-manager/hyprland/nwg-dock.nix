@@ -1,70 +1,65 @@
-{ pkgs,  ...}: {
-  home.packages = with pkgs;[nwg-dock-hyprland];
+{ pkgs, ... }: {
+  home.packages = with pkgs; [ nwg-dock-hyprland ];
 
-  xdg.configFile."nwg-dock-hyprland/style.css".text  =  ''
+  xdg.configFile."nwg-dock-hyprland/style.css".text = ''
     window {
-    /*  background: rgba(99, 100, 127, 0.9);*/
-    background: rgba(30, 30, 46, 0.6);
-    border-radius: 25px;
-    border-style: solid;
-    border-width: 0px;
-    /*	border-width:0px;*/
-    /*	border-color: #947A86;*/
-    border-color: #f4b8e4;
-    /*	border-bottom: none;*/
-   /* border-bottom-right-radius: 70px;
-    border-bottom-left-radius: 70px; */ 
-    /*	border-color: #B1ABB9;*/
-  }
+      background: rgba(30, 30, 46, 0.6);
+      border-radius: 10px; /* компактнее */
+      border-style: solid;
+      border-width: 0px;
+      border-color: #f4b8e4;
+    }
 
-  #box {
-  /* Define attributes of the box surrounding icons here */
-  /*    background : rgba(33, 26, 38, 0.2);*/
-  padding: 8px;
-  margin-left: 15px;
-  margin-right: 15px;
-  margin-bottom: 5px;
-  margin-top: 5px;
-  border-radius: 10px;
-  border-bottom-right-radius: 70px;
-  border-bottom-left-radius: 70px;
-  }
+    #box {
+      padding: 2px;              /* меньше внутренний отступ */
+      margin-left: 4px;          /* компактнее */
+      margin-right: 4px;
+      margin-bottom: 0px;        /* прижать ближе к нижнему краю */
+      margin-top: 0px;
+      border-radius: 6px;        /* аккуратное скругление */
+      border-bottom-right-radius: 12px;
+      border-bottom-left-radius: 12px;
+    }
 
-  #active {
-  /* This is to underline the button representing the currently active window */
-  /*	border: solid 2px;*/
-  border-radius: 10px;
-  /*	border-color: rgba(203, 166, 247, 0.9);*/
-  /*	background: rgba(221, 120, 120,0.4);*/
-  background: rgba(102, 99, 116, 0.6);
-  }
+    #active {
+      border-radius: 6px;
+      background: rgba(102, 99, 116, 0.5);
+    }
 
-  button, image {
-    background: none;
-    border-style: none;
-    box-shadow: none;
-    color: #e64553;
-  }
+    button, image {
+      background: none;
+      border-style: none;
+      box-shadow: none;
+      color: #e64553;
+      min-width: 22px;   /* иконки стали меньше */
+      min-height: 22px;
+    }
 
-  button {
-    /*    border: 1px solid rgba(184, 119, 128, 0.7);*/
-  }
+    button {
+      padding: 1px;            /* уменьшили кнопку */
+      margin-left: 1px;
+      margin-right: 1px;
+      color: #e64553;
+      font-size: 8px;          /* если где-то есть текст — он меньше */
+    }
 
-  button {
-    padding: 4px;
-    margin-left: 4px;
-    margin-right: 4px;
-    color: #e64553;
-    font-size: 11px;
-  } 
+    button:hover {
+      border-radius: 4px;
+      background-color: rgba(204, 208, 218, 0.9);
+    }
 
-  button:hover {
-    border-radius: 8px;
-    background-color: rgba(204, 208, 218,1);
-  } 
+    button:focus {
+      box-shadow: none;
+    }
+  '';
 
-  button:focus {
-    box-shadow: none
-  }
+  # Закреплённые приложения
+  xdg.configFile."nwg-dock-hyprland/pinned.json".text = ''
+    [
+      "telegramdesktop.desktop",
+      "zed.desktop",
+      "code.desktop",
+      "firefox.desktop"
+    ]
   '';
 }

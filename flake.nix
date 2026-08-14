@@ -2,35 +2,38 @@
   description = "GoydaOS system configuration";
 
   inputs = {
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-25.05";
+    zen-browser.url = "git+https://git.sr.ht/~canasta/zen-browser-flake/";
+    apple-fonts.url = "github:Lyndeno/apple-fonts.nix";
+ 
+    caffyne-shell.url = "github:caffyne-org/caffyne-shell";
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-25.05";
+      url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     stylix = {
-      url = "github:danth/stylix/release-25.05";
+      url = "github:danth/stylix/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # COMING SOON...
-    #nixvim = {
-    #  url = "github:nix-community/nixvim";
-    #  inputs.nixpkgs.follows = "nixpkgs";
-    #};
+    anyrun = {
+      url = "github:anyrun-org/anyrun";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, home-manager, ... }@inputs:
+  outputs = { self, nixpkgs, home-manager, apple-fonts, zen-browser, anyrun, caffyne-shell, ... }@inputs:
   let
     system = "x86_64-linux";
-    homeStateVersion = "25.05";
-    user = "stalcker"; # artemy 
-    desctop = "hyprland"; # "hyprland" "gnome"
+    homeStateVersion = "25.05"; 
+    user = "stalcker"; 
+    desctop = "hyprland"; 
     hosts = [
+    
       { hostname = "goyda-os"; stateVersion = "25.05"; }
-      #{ hostname = "330-15ARR"; stateVersion = "24.11"; }
     ];
 
     makeSystem = { hostname, stateVersion }: nixpkgs.lib.nixosSystem {
@@ -55,7 +58,10 @@
     homeConfigurations.${user} = home-manager.lib.homeManagerConfiguration {
       pkgs = nixpkgs.legacyPackages.${system};
       extraSpecialArgs = {
-        inherit inputs homeStateVersion user desctop;
+        inherit inputs homeStateVersion user desctop caffyne-shell;
+        themeSettings = {
+          wallpaper = ./assets/wallpapers/tahu26.jpg; 
+        };
       };
 
       modules = [

@@ -1,15 +1,14 @@
-{ pkgs, config, ... }:
+{ pkgs, config, themeSettings, ... }:
 
 let
-  wallpaperPath = "${config.home.homeDirectory}/.local/share/wallpapers/wallpaper.png";
+  wallpaperPath = "${themeSettings.wallpaper}";
 in {
   
   home.packages = with pkgs; [
     hyprpaper
   ];
  
-  home.file.".local/share/wallpapers/wallpaper.png".source =
-    ../../assets/wallpapers/wallpaper.png;
+  home.file.".local/share/wallpapers/tahu26.jpg".source = themeSettings.wallpaper;
 
   xdg.configFile."hypr/hyprpaper.conf".text = ''
     preload = ${wallpaperPath}

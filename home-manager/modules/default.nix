@@ -7,7 +7,8 @@
     ./qt.nix
     ./vscode.nix
     ./fish.nix
-    ./neovim.nix
+    ./anyrun.nix
+    ./zen.nix
     #./flatpak-config.nix
   ];
 }

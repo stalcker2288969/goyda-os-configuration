@@ -1,8 +1,9 @@
 { pkgs, ... }: {
   wayland.windowManager.hyprland = {
     enable = true;
-    systemd.enable = true; # Запуск Hyprland через systemd — желательно
-
+    systemd.enable = false; # Запуск Hyprland через systemd — в новых версиях конкуренция с UWSM
+    configType = "hyprlang";
+    
     settings = {
       env = [
         # Electron, Qt и другие приложения на Wayland
@@ -19,22 +20,25 @@
       monitor = [
         "HDMI-A-2, 1920x1080, 0x0, 1"
         "HDMI-A-1, 1920x1080, 1920x0, 1"
+        "HDMI-A-1,addreserved,0,50,0,0"
       ];
-      
+
       "$mainMod" = "SUPER";
       "$terminal" = "kitty";
       "$fileManager" = "nautilus";
-      "$menu" = "wofi --show drun";
+      "$menu" = "anyrun";
+      #"$menu" = "wofi --show drun";
       "$editor" = "code";
       "$browser" = "firefox";
       exec-once = [
-        "waybar"
+        #"waybar"
         "nm-applet"
         "kitty"
         "hyprpaper"
+        "hyprpanel"
         "[workspace 3 silent] firefox"
         "[workspace 4 silent] telegram-desktop"
-        "nwg-dock-hyprland"
+        "nwg-dock-hyprland -p bottom"
         #"swaybg -i ~/wallpapers/wallpaper.jpg" # если есть обои
       ];
 
@@ -56,7 +60,7 @@
         #"$mainMod, R, exec, $menu"
         "$mainMod, TAB, exec, $menu"
         "$mainMod, E, exec, $editor"
-        "$mainMod SHIFT, R, exec, pkill waybar && waybar"
+        #"$mainMod SHIFT, R, exec, pkill waybar && waybar"
         "$mainMod, C, killactive"
         "$mainMod, F, fullscreen"
         "$mainMod, V, togglefloating"
@@ -64,8 +68,9 @@
         "$mainMod, M, exit"
         "$mainMod, B, exec, $browser"
         "$mainMod, P, pseudo" #dwindle
-        "$mainMod, J, togglesplit" #dwindle
+        "$mainMod, J, layoutmsg, togglesplit" #dwindle
         "$mainMod SHIFT, L, exec, hyprlock"
+        "$mainMod SHIFT, W, exec, nwg-dock-hyprland"
 
         #Picker
         "$mainMod SHIFT, P, exec, hyprpicker"
@@ -127,14 +132,14 @@
       ];
 
       general = {
-        gaps_in = 5;
-        gaps_out = 10;
-        border_size = 2;
-
+        gaps_in = 7;
+        gaps_out = 15;
+        gaps_workspaces = 50;
+        border_size = 1;
         resize_on_border = true;
         allow_tearing = false;
-        #col.active_border = "rgba(5e81acff) rgba(88c0d0ff) 45deg";
-        #col.inactive_border = "rgba(3b4252aa)";
+        "col.active_border" = "rgba(5e81acff) rgba(88c0d0ff) 45deg";
+        "col.inactive_border" = "rgba(3b4252aa)";
         layout = "master";
       };
       
@@ -159,9 +164,10 @@
           "workspaces, 1, 6, default"
         ];
       };
+
       decoration = {
-        rounding = 8;
-        
+        rounding = 15;
+
         blur = {
           enabled = true;
           size = 6;
@@ -170,7 +176,11 @@
 
         active_opacity = 1.0;
         inactive_opacity = 0.8;
-        
+
+        dim_inactive = false;
+        dim_strength = 0.1;
+        dim_special = 0;
+
         shadow = {
             enabled = true;
             range = 4;
@@ -182,18 +192,18 @@
         #  enabled = false;
         #};
       };
-      
-      windowrule = [
-        "nofocus,class:^$,title:^$,xwayland:1,floating:1,fullscreen:0,pinned:0"
-        "suppressevent maximize, class:.*"
-        "float, class:(kvantummanager|qt5ct|qt6ct|blueman-manager)"
-      ];
 
-      windowrulev2 = [
-        "float, class:^(kitty)$"
-        "center, class:^(kitty)$"
-        "float, class:^(imv)$"
-        "opacity 0.8, class:^(org\\.gnome\\.Nautilus)$"
+      windowrule = [
+        "match:class ^$, match:title ^$, match:xwayland true, match:float true, match:fullscreen false, match:pin false, no_initial_focus true"
+        "match:class .*, suppress_event maximize"
+        "match:class (kvantummanager|qt5ct|qt6ct|blueman-manager), float true"
+        
+        "match:class ^kitty$, float true"
+        "match:class ^kitty$, center true"
+
+        "match:class ^imv$, float true"
+
+        "match:class ^org\\.gnome\\.Nautilus$, opacity 0.8"
       ];
     };
   };

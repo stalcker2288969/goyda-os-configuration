@@ -6,6 +6,8 @@
 
     xdg.configFile."waybar/config".text = ''
     {
+    // 1. Привязываем панель только к правому монитору
+    "monitor": "HDMI-A-1", 
     "layer": "top",
     "position": "top",
     "margin-top": 0,
@@ -35,33 +37,45 @@
     },
 
     "mpris": {
-        "format": "󰎈 {title} 󰍛 {artist}",
-        "format-paused": " {title} 󰍛 {artist}",
-        "format-stopped": "󰝚 Stopped"
+        "format": "   {title}    {artist}",
+        "format-paused": " {title}    {artist}",
+        "format-stopped": "   Stopped"
     },
 
     "pulseaudio": {
-        "format": "󰕾 {volume}%",
-        "format-muted": "󰝟 muted"
+        "format": "   {volume}%",
+        "format-muted": "   muted",
+        "on-click": "pavucontrol"
     },
 
     "cpu": {
-        "format": "󰍛 {usage}%"
+        "format": "   {usage}%"
     },
 
     "network": {
-        "format-wifi": "󰤨 {essid}",
-        "format-ethernet": "󰈁 {ifname}",
-        "format-disconnected": "󰤮"
+        "format-wifi": "   {essid}",
+        "format-ethernet": "   {ifname}",
+        "format-disconnected": "  ",
+        "on-click": "networkmanagereditor"
     },
 
     "bluetooth": {
-        "format": "󰂯 {status}",
-        "format-disabled": "󰂲 Off"
+        "format": "   {status}",
+        "format-disabled": "   Off",
+        "on-click": "blueman-manager"
     },
 
+    // 2. Настройка модуля раскладки клавиатуры
+    "hyprland/language": {
+        "format": "   {}",
+        "format-en": "EN",
+        "format-ru": "RU"
+    },
+
+    // 3. Формат времени в 24-часовом режиме без секунд
     "clock": {
-        "format": "󰥔 {:%H:%M  %d.%m.%Y}"
+        "format": "   {:%H:%M  %d.%m.%Y}",
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
     }
     }
     '';
@@ -115,9 +129,9 @@
         color: #1e1e2e;
     }
 
-    #pulseaudio, #cpu, #network, #bluetooth, #clock, #mpris {
+    /* Добавили стилизацию для индикатора языка */
+    #pulseaudio, #cpu, #network, #bluetooth, #language, #clock, #mpris {
         padding: 0 10px;
     }
     '';
-
 }

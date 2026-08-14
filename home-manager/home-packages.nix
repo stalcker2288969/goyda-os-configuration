@@ -2,10 +2,6 @@
   nixpkgs.config.allowUnfree = true;
 
   home.packages = with pkgs; [
-    # VPN
-    amnezia-vpn
-    protonvpn-gui
-
     # Desktop apps
     anki
     imv
@@ -21,8 +17,7 @@
     qtox
     #unityhub
     #vesktop
-    wofi
-
+    
     # CLI utils
     bc
     tree
@@ -34,7 +29,7 @@
     fzf
     git-graph
     grimblast
-    htop
+    btop
     hyprpicker
     ntfs3g
     mediainfo
@@ -54,7 +49,7 @@
     zip
 
     # Coding stuff
-    openjdk23
+    openjdk21
     nodejs
     python311
     dotnetCorePackages.sdk_9_0-bin
