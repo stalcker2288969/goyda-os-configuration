@@ -23,10 +23,11 @@
 
     targets = {
       neovim.enable = false;
-      waybar.enable = true;
+      waybar.enable = false;
       wofi.enable = false;
       hyprland.enable = false;
       hyprlock.enable = false;
+      cava.enable = false;
       gtk.enable = true;
     };
 

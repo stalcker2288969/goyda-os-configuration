@@ -15,6 +15,10 @@
     [output]
     method = ncurses
 
+    [color]
+    gradient = 1
+    gradient_count = 7
+
     gradient = 1
 
     gradient_color_1 = '#94e2d5'

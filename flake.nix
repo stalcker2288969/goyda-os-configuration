@@ -4,7 +4,6 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
-    zen-browser.url = "git+https://git.sr.ht/~canasta/zen-browser-flake/";
     apple-fonts.url = "github:Lyndeno/apple-fonts.nix";
  
     caffyne-shell.url = "github:caffyne-org/caffyne-shell";
@@ -18,14 +17,9 @@
       url = "github:danth/stylix/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    anyrun = {
-      url = "github:anyrun-org/anyrun";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
-  outputs = { self, nixpkgs, home-manager, apple-fonts, zen-browser, anyrun, caffyne-shell, ... }@inputs:
+  outputs = { self, nixpkgs, home-manager, apple-fonts, caffyne-shell, ... }@inputs:
   let
     system = "x86_64-linux";
     homeStateVersion = "25.05"; 
@@ -61,6 +55,7 @@
         inherit inputs homeStateVersion user desctop caffyne-shell;
         themeSettings = {
           wallpaper = ./assets/wallpapers/tahu26.jpg; 
+          lockWallpaper = ./assets/wallpapers/tahu26.jpg;
         };
       };
 

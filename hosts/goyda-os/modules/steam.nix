@@ -6,6 +6,7 @@
   # 2. Включаем системный модуль Steam
   programs.steam = {
     enable = true;
+    protontricks.enable = true;
     remotePlay.openFirewall = true; # Открывает порты для Remote Play
     dedicatedServer.openFirewall = true; # Открывает порты для локальных серверов
     localNetworkGameTransfers.openFirewall = true; # Быстрая скачка игр с ПК на ПК в локалке

@@ -5,6 +5,6 @@
         ./hyprpaper.nix
         ./hyprpicker.nix
         ./waybar/waybar.nix
-        ./nwg-dock.nix
+        #./nwg-dock.nix
     ];
 }

@@ -8,7 +8,8 @@
     ./vscode.nix
     ./fish.nix
     ./anyrun.nix
-    ./zen.nix
+    ./proton.nix
     #./flatpak-config.nix
+    #./zen.nix
   ];
 }

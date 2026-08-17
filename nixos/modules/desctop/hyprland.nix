@@ -1,7 +1,8 @@
 { config, pkgs, ... }: {
   programs.hyprland = {
     enable = true;
-    withUWSM = false;
+    xwayland.enable = true;
+    withUWSM = true;
   };
   
   environment.systemPackages = with pkgs; [
@@ -16,9 +17,8 @@
     networkmanagerapplet
     libnotify
 
-    # Portal
-    xdg-desktop-portal-hyprland
-    xdg-desktop-portal-gtk
+    qt6.qtwayland
+    libsForQt5.qtwayland
 
     # обязательные зависимости для HyprPanel
     wireplumber
@@ -37,14 +37,19 @@
 
   xdg.portal = {
     enable = true;
-
-    # УБРАТЬ:
-    # wlr.enable = true;
-
-    extraPortals = with pkgs; [
-      xdg-desktop-portal-hyprland
-      xdg-desktop-portal-gtk
+    xdgOpenUsePortal = true;
+    extraPortals = [
+      pkgs.xdg-desktop-portal-hyprland
+      pkgs.xdg-desktop-portal-gtk
     ];
+    config = {
+      common = {
+        default = [ "gtk" ];
+      };
+      hyprland = {
+        default = [ "hyprland" "gtk" ]; # Hyprland отвечает за экраны, GTK — за файлы/диалоги
+      };
+    };
   };
 
   # Важно: SDDM должен быть настроен на запуск Hyprland
@@ -56,6 +61,8 @@
   # Обязателен для Wayland + Hyprland
   environment.sessionVariables = {
     NIXOS_OZONE_WL = "1";
+    
+    WLR_NO_HARDWARE_CURSORS = "1";
   };
 
   # Включение аппаратного ускорения (если доступно)

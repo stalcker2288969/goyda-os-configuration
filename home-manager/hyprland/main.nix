@@ -3,7 +3,7 @@
     enable = true;
     systemd.enable = false; # Запуск Hyprland через systemd — в новых версиях конкуренция с UWSM
     configType = "hyprlang";
-    
+
     settings = {
       env = [
         # Electron, Qt и другие приложения на Wayland
@@ -20,7 +20,7 @@
       monitor = [
         "HDMI-A-2, 1920x1080, 0x0, 1"
         "HDMI-A-1, 1920x1080, 1920x0, 1"
-        "HDMI-A-1,addreserved,0,50,0,0"
+        "HDMI-A-1,addreserved,0,0,0,0"
       ];
 
       "$mainMod" = "SUPER";
@@ -31,14 +31,17 @@
       "$editor" = "code";
       "$browser" = "firefox";
       exec-once = [
+        "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP"
+        "systemctl --user start xdg-desktop-portal xdg-desktop-portal-hyprland"
+        "anyrun daemon"
         "waybar"
         "nm-applet"
         "kitty"
         "hyprpaper"
-        "hyprpanel"
+        #"hyprpanel"
         "[workspace 3 silent] firefox"
         "[workspace 4 silent] telegram-desktop"
-        "nwg-dock-hyprland -p bottom"
+        #"nwg-dock-hyprland -p bottom"
         #"swaybg -i ~/wallpapers/wallpaper.jpg" # если есть обои
       ];
 
@@ -142,7 +145,7 @@
         "col.inactive_border" = "rgba(3b4252aa)";
         layout = "master";
       };
-      
+
       #dwindle = {
       #  pseudotile = true; # Master switch for pseudotiling. Enabling is bound to mainMod + P in the keybinds section below
       #  preserve_split = true; # You probably want this
@@ -175,7 +178,7 @@
         };
 
         active_opacity = 1.0;
-        inactive_opacity = 0.8;
+        inactive_opacity = 0.87;
 
         dim_inactive = false;
         dim_strength = 0.1;
@@ -197,7 +200,7 @@
         "match:class ^$, match:title ^$, match:xwayland true, match:float true, match:fullscreen false, match:pin false, no_initial_focus true"
         "match:class .*, suppress_event maximize"
         "match:class (kvantummanager|qt5ct|qt6ct|blueman-manager), float true"
-        
+
         "match:class ^kitty$, float true"
         "match:class ^kitty$, center true"
 

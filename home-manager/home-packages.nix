@@ -6,18 +6,27 @@
     anki
     imv
     mpv
-    obs-studio
+    #obs-studio
     obsidian
     pavucontrol
     teams-for-linux
-    discord
+    wpsoffice
+    #discord
     telegram-desktop
     prismlauncher
-    zed-editor
+    #zed-editor
     qtox
     #unityhub
     #vesktop
-    
+
+     # .NET / Rider Development
+    jetbrains.rider
+    (with dotnetCorePackages; combinePackages [
+      sdk_8_0
+      sdk_9_0
+    ])
+    mono
+
     # CLI utils
     bc
     tree
@@ -50,11 +59,17 @@
     # Coding stuff
     openjdk21
     nodejs
+
+    #jetbrains.pycharm
     python311
-    dotnetCorePackages.sdk_9_0-bin
 
     # Other
     bemoji
     nix-prefetch-scripts
   ];
+
+  # Важные переменные окружения
+  home.sessionVariables = {
+    DOTNET_ROOT = "${with pkgs.dotnetCorePackages; combinePackages [ sdk_8_0 sdk_9_0 ]}/share/dotnet";
+  };
 }
