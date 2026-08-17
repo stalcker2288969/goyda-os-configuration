@@ -1,7 +1,11 @@
-{ pkgs, inputs, ...}:
+{ pkgs, inputs, ... }:
+
 {
   programs.anyrun = {
     enable = true;
+
+    package = inputs.anyrun.packages.${pkgs.system}.anyrun;
+
     config = {
       plugins = with inputs.anyrun.packages.${pkgs.system}; [
         applications
@@ -23,11 +27,11 @@
         font-size: 1.2rem;
       }
 
-       #window,
-       #match,
-       #entry,
-       #plugin,
-       #main {
+      #window,
+      #match,
+      #entry,
+      #plugin,
+      #main {
         background: transparent;
       }
 
@@ -35,11 +39,12 @@
         border-radius: 8px;
         margin: 4px 0;
         padding: 4px;
-        /* transition: 100ms ease-out; */
       }
+
       #match.activatable:first-child {
         margin-top: 12px;
       }
+
       #match.activatable:last-child {
         margin-bottom: 0;
       }
@@ -47,6 +52,7 @@
       #match:hover {
         background: rgba(255, 255, 255, 0.05);
       }
+
       #match:selected {
         background: rgba(255, 255, 255, 0.1);
       }
@@ -67,7 +73,7 @@
         padding: 12px;
       }
     '';
-    
+
     extraConfigFiles = {
       "applications.ron".text = ''
         Config(

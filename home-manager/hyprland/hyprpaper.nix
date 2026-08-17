@@ -1,17 +1,21 @@
-{ pkgs, config, themeSettings, ... }:
+{ pkgs, themeSettings, ... }:
 
-let
-  wallpaperPath = "${themeSettings.wallpaper}";
-in {
-  
-  home.packages = with pkgs; [
-    hyprpaper
+{
+  home.packages = [
+    pkgs.hyprpaper
   ];
- 
-  home.file.".local/share/wallpapers/tahu26.jpg".source = themeSettings.wallpaper;
 
   xdg.configFile."hypr/hyprpaper.conf".text = ''
-    preload = ${wallpaperPath}
-    wallpaper = ,${wallpaperPath}
+    wallpaper {
+      monitor = HDMI-A-1
+      path = ${themeSettings.wallpaper}
+      fit_mode = cover
+    }
+
+    wallpaper {
+      monitor = HDMI-A-2
+      path = ${themeSettings.wallpaper}
+      fit_mode = cover
+    }
   '';
 }

@@ -3,9 +3,8 @@
         ./main.nix
         ./hyprlock.nix
         ./hyprpaper.nix
+        ./hyprpicker.nix
         ./waybar/waybar.nix
-        #./caffyne-shell.nix 
-        ./wayle.nix
         ./nwg-dock.nix
     ];
 }

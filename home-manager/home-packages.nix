@@ -30,7 +30,6 @@
     git-graph
     grimblast
     btop
-    hyprpicker
     ntfs3g
     mediainfo
     microfetch

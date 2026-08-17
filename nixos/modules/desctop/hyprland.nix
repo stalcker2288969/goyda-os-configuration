@@ -15,6 +15,8 @@
     swaybg
     networkmanagerapplet
     libnotify
+
+    # Portal
     xdg-desktop-portal-hyprland
     xdg-desktop-portal-gtk
 
@@ -32,10 +34,17 @@
     brightnessctl
   ];
 
+
   xdg.portal = {
     enable = true;
-    wlr.enable = true;
-    extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+
+    # УБРАТЬ:
+    # wlr.enable = true;
+
+    extraPortals = with pkgs; [
+      xdg-desktop-portal-hyprland
+      xdg-desktop-portal-gtk
+    ];
   };
 
   # Важно: SDDM должен быть настроен на запуск Hyprland
