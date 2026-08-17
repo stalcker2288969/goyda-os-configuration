@@ -25,6 +25,10 @@
     homeStateVersion = "25.05"; 
     user = "stalcker"; 
     desctop = "hyprland"; 
+    themeSettings = {
+      wallpaper = ./assets/wallpapers/tahu26.jpg;
+      lockWallpaper = ./assets/wallpapers/tahu26.jpg;
+    };
     hosts = [
     
       { hostname = "goyda-os"; stateVersion = "25.05"; }
@@ -32,9 +36,17 @@
 
     makeSystem = { hostname, stateVersion }: nixpkgs.lib.nixosSystem {
       system = system;
+
       specialArgs = {
-        inherit inputs stateVersion hostname user desctop;
+        inherit
+          inputs
+          stateVersion
+          hostname
+          user
+          desctop
+          themeSettings;
       };
+
 
       modules = [
         ./hosts/${hostname}/configuration.nix
@@ -51,12 +63,15 @@
 
     homeConfigurations.${user} = home-manager.lib.homeManagerConfiguration {
       pkgs = nixpkgs.legacyPackages.${system};
+
       extraSpecialArgs = {
-        inherit inputs homeStateVersion user desctop caffyne-shell;
-        themeSettings = {
-          wallpaper = ./assets/wallpapers/tahu26.jpg; 
-          lockWallpaper = ./assets/wallpapers/tahu26.jpg;
-        };
+          inherit
+            inputs
+            homeStateVersion
+            user
+            desctop
+            caffyne-shell
+            themeSettings;
       };
 
       modules = [

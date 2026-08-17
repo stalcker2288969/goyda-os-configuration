@@ -1,4 +1,4 @@
-{ config, pkgs, ... }: {
+{ config, pkgs, themeSettings, ... }: {
   programs.hyprland = {
     enable = true;
     xwayland.enable = true;
@@ -32,8 +32,15 @@
     gtksourceview3
     libsoup_3
     brightnessctl
-  ];
 
+    # SDDM Catppuccin
+    (catppuccin-sddm.override {
+      flavor = "mocha";
+      accent = "mauve";
+      background = "${themeSettings.lockWallpaper}";
+    })
+
+    ];
 
   xdg.portal = {
     enable = true;
@@ -54,8 +61,18 @@
 
   # Важно: SDDM должен быть настроен на запуск Hyprland
   services.displayManager.sddm = {
-    enable = true;
-    wayland.enable = true;
+      enable = true;
+      wayland.enable = true;
+
+      theme = "catppuccin-mocha-mauve";
+
+      extraPackages = [
+        (pkgs.catppuccin-sddm.override {
+          flavor = "mocha";
+          accent = "mauve";
+          background = "${themeSettings.lockWallpaper}";
+        })
+      ];
   };
 
   # Обязателен для Wayland + Hyprland

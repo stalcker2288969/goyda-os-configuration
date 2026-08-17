@@ -2,6 +2,8 @@
   nixpkgs.config.allowUnfree = true;
 
   home.packages = with pkgs; [
+    ollama
+
     # Desktop apps
     anki
     imv

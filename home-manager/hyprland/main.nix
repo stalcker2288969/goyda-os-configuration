@@ -7,14 +7,14 @@
     settings = {
       env = [
         # Electron, Qt и другие приложения на Wayland
-        "NIXOS_OZONE_WL=1"
-        "XDG_CURRENT_DESKTOP=Hyprland"
-        "XDG_SESSION_TYPE=wayland"
-        "XDG_SESSION_DESKTOP=Hyprland"
-        "QT_QPA_PLATFORM=wayland"
-        "XDG_SCREENSHOTS_DIR=$HOME/Pictures/Screenshots"
-        "XCURSOR_THEME=Catppuccin-Mocha-Dark-Cursors"
-        "XCURSOR_SIZE=24"
+        "NIXOS_OZONE_WL,1"
+        "XDG_CURRENT_DESKTOP,Hyprland"
+        "XDG_SESSION_TYPE,wayland"
+        "XDG_SESSION_DESKTOP,Hyprland"
+        "QT_QPA_PLATFORM,wayland"
+        "XDG_SCREENSHOTS_DIR,$HOME/Pictures/Screenshots"
+        "XCURSOR_THEME,Catppuccin-Mocha-Dark-Cursors"
+        "XCURSOR_SIZE,24"
       ];
 
       monitor = [
