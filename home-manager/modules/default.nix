@@ -9,7 +9,7 @@
     ./fish.nix
     ./anyrun.nix
     ./proton.nix
-    #./flatpak-config.nix
+    ./flatpak-config.nix
     #./zen.nix
   ];
 }

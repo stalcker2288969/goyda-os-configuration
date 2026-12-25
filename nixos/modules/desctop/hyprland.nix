@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, themeSettings, ... }:
 {
   programs.hyprland = {
     enable = true;
@@ -34,6 +34,7 @@
     hyprpolkitagent
     hyprlock
     brightnessctl
+    catppuccin-cursors.macchiatoDark
   ];
 
   # Hyprland's NixOS module already installs the Hyprland portal.
@@ -46,6 +47,13 @@
   # The Home Manager module alone does not register PAM authentication.
   security.pam.services.hyprlock = { };
 
-  environment.sessionVariables.NIXOS_OZONE_WL = "1";
+  programs.dconf.enable = true;
+  environment.sessionVariables = {
+    NIXOS_OZONE_WL = "1";
+    XCURSOR_THEME = themeSettings.cursor.name;
+    XCURSOR_SIZE = toString themeSettings.cursor.size;
+    HYPRCURSOR_THEME = themeSettings.cursor.name;
+    HYPRCURSOR_SIZE = toString themeSettings.cursor.size;
+  };
   hardware.graphics.enable = true;
 }

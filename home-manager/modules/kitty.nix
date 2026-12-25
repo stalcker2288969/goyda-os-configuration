@@ -9,7 +9,10 @@
 
 
         # The basic colors
-        background_opacity 0.5
+        background_opacity 0.88
+        window_padding_width 10
+        tab_bar_style powerline
+        tab_powerline_style slanted
         foreground              #cdd6f4
         background              #1e1e2e
         selection_foreground    #1e1e2e

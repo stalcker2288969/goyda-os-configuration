@@ -11,16 +11,17 @@ in {
 
   home.packages = with pkgs; [
     ollama
+    codex
 
     # Desktop apps
     anki
     imv
     mpv
-    #obs-studio
+    obs-studio
     obsidian
     pavucontrol
     teams-for-linux
-    wpsoffice
+    #wpsoffice
     #discord
     telegram-desktop
     prismlauncher
@@ -30,7 +31,7 @@ in {
     #vesktop
 
      # .NET / Rider Development
-    rider
+    #rider
     dotnet
     mono
 

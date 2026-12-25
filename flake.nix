@@ -24,15 +24,29 @@
     user = "stalcker"; 
     desctop = "hyprland"; 
     themeSettings = {
-      wallpaper = ./assets/wallpapers/tahu26.jpg;
-      lockWallpaper = ./assets/wallpapers/tahu26.jpg;
+      wallpaper = ./assets/wallpapers/space-mocha.png;
+      lockWallpaper = ./assets/wallpapers/space-mocha.png;
+      cursor = {
+        name = "catppuccin-macchiato-dark-cursors";
+        size = 24;
+      };
     };
-    hostname = "goyda-os";
     stateVersion = "25.05";
+    desktopHost = {
+      hostname = "goyda-os";
+      hardwareConfig = ./hosts/goyda-os/hardware-configuration.nix;
+      monitorConfig = ./hosts/goyda-os/monitors.lua;
+    };
 
     # Keep these two state versions; they are data compatibility settings,
     # not the nixpkgs/Home Manager package versions.
-    makeSystem = { recovery ? false, amneziaSource ? "official" }: nixpkgs.lib.nixosSystem {
+    makeSystem = {
+      hostname,
+      hardwareConfig,
+      monitorConfig ? null,
+      recovery ? false,
+      amneziaSource ? "official",
+    }: nixpkgs.lib.nixosSystem {
       system = system;
 
       specialArgs = {
@@ -43,13 +57,14 @@
           hostname
           user
           desctop
-          recovery
-          themeSettings;
+          recovery;
+        themeSettings = themeSettings // { inherit monitorConfig; };
       };
 
 
       modules = [
-        ./hosts/${hostname}/configuration.nix
+        ./hosts/goyda-os/configuration.nix
+        hardwareConfig
         { goyda.amnezia.source = amneziaSource; }
       ] ++ nixpkgs.lib.optional recovery ({ lib, ... }: {
         # This output can be built even if the VPN or Home Manager fails.
@@ -62,9 +77,12 @@
 
   in {
     nixosConfigurations = {
-      goyda-os = makeSystem { };
-      goyda-os-vpn-fallback = makeSystem { amneziaSource = "nixpkgs"; };
-      goyda-os-recovery = makeSystem { recovery = true; };
+      goyda-os = makeSystem desktopHost;
+      goyda-os-vpn-fallback = makeSystem (desktopHost // { amneziaSource = "nixpkgs"; });
+      goyda-os-recovery = makeSystem (desktopHost // { recovery = true; });
+
+      # Additional x86_64 UEFI devices can use the same desktop by supplying
+      # their hostname and generated hardwareConfig. Monitor rules are optional.
     };
 
     packages.${system}.amnezia-vpn-official =

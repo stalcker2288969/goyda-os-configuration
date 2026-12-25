@@ -1,5 +1,63 @@
 # GoydaOS — NixOS configuration
 
+## Goyda Orbit
+
+The Hyprland desktop uses a compact Catppuccin-inspired orbital panel, the
+`space-mocha.png` wallpaper, matching lock screen, and a single Macchiato
+cursor theme for Wayland, XWayland, GTK, Qt and Flatpak. Waybar selects its
+compact or wide layout per output, shows that output's workspaces, and hides
+unavailable battery / Bluetooth modules on desktops. Hover over the gauge
+icon to reveal CPU, memory and media controls. The bell opens the notification
+center, right-click toggles Do Not Disturb.
+
+| Shortcut | Action |
+| --- | --- |
+| Super+Space / Super+Tab | Fuzzel / AnyRun |
+| Super+D | Quick settings, including screen information |
+| Super+H | Keybind reference |
+| Super+N | Notifications |
+| Super+Shift+V | Clipboard history (last 80 entries) |
+| Super+Shift+P | Color picker, copies the color |
+| Super+S / Print | Complete / selected-region screenshot, saved and copied |
+| Super+Alt+arrows | Focus a monitor |
+| Super+Alt+Shift+arrows | Move a window to a monitor |
+| Three-finger horizontal swipe | Switch workspaces |
+| Super+M | Power menu with confirmation |
+
+Idle lock is enabled after 10 minutes and displays turn off after 15 minutes.
+The idle-inhibitor button in the panel is available when a display must stay
+awake. Clipboard history can be cleared from the quick settings menu.
+
+### Reuse on another PC or laptop
+
+The shared configuration is independent of display connector names. The
+desktop's two Dell displays have EDID-based positioning in
+`hosts/goyda-os/monitors.lua`. Other displays use their preferred modes and
+automatic scaling, and a new host does not need a monitor profile.
+
+On another installed x86_64 UEFI NixOS device, copy this repository and
+generate that device's own hardware configuration. For example:
+
+```bash
+mkdir -p hosts/goyda-laptop
+sudo nixos-generate-config --show-hardware-config > hosts/goyda-laptop/hardware-configuration.nix
+```
+
+Add this entry inside `nixosConfigurations` in `flake.nix`:
+
+```nix
+goyda-laptop = makeSystem {
+  hostname = "goyda-laptop";
+  hardwareConfig = ./hosts/goyda-laptop/hardware-configuration.nix;
+};
+```
+
+For a custom display layout, optionally set `monitorConfig` to a Lua file in
+that host's directory after inspecting `hyprctl monitors`. The common account
+name is set by `user` in the flake. New machines need their own disk UUIDs,
+boot setup, and password for the account. Build and test the new output using
+the safe-install steps below, substituting `goyda-laptop` for `goyda-os`.
+
 ## Recovery after the Hyprland update (December 2026)
 
 The `nixos-unstable` revision in `flake.lock` already contains Hyprland 0.57.2.

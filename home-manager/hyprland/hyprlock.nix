@@ -8,8 +8,8 @@
         disable_loading_bar = true;
         hide_cursor = true;
 
-        # Небольшая задержка перед возможностью разблокировки
-        grace = 5;
+        # Require authentication immediately, including after idle locking.
+        grace = 0;
 
         # Анимация появления
         no_fade_in = false;
@@ -36,7 +36,7 @@
 
           noise = 0.0117;
           contrast = 0.8916;
-          brightness = 0.8172;
+          brightness = 0.65;
           vibrancy = 0.1696;
           vibrancy_darkness = 0.0;
         }
@@ -52,12 +52,12 @@
 
           text = "$TIME";
 
-          font_size = 96;
+          font_size = 80;
           font_family = "JetBrainsMono Nerd Font";
 
           color = "rgb(205, 214, 244)";
 
-          position = "0, 180";
+          position = "0, 135";
 
           halign = "center";
           valign = "center";
@@ -78,7 +78,7 @@
 
           color = "rgb(166, 173, 200)";
 
-          position = "0, 80";
+          position = "0, 55";
 
           halign = "center";
           valign = "center";
@@ -95,9 +95,9 @@
           font_size = 24;
           font_family = "JetBrainsMono Nerd Font";
 
-          color = "rgb(203, 166, 247)";
+          color = "rgb(148, 226, 213)";
 
-          position = "0, -80";
+          position = "0, -50";
 
           halign = "center";
           valign = "center";
@@ -114,9 +114,9 @@
         {
           monitor = "";
 
-          size = "320, 60";
+          size = "300, 54";
 
-          position = "0, -155";
+          position = "0, -115";
 
           halign = "center";
           valign = "center";
@@ -134,7 +134,7 @@
           inner_color = "rgba(30, 30, 46, 0.85)";
 
           # Catppuccin Mauve
-          outer_color = "rgb(203, 166, 247)";
+          outer_color = "rgb(148, 226, 213)";
 
           # Когда пароль правильный
           check_color = "rgb(166, 227, 161)";
@@ -142,11 +142,11 @@
           # Когда пароль неправильный
           fail_color = "rgb(243, 139, 168)";
 
-          outline_thickness = 3;
+          outline_thickness = 2;
 
           rounding = 16;
 
-          placeholder_text = "<span foreground='##a6adc8'>Введите пароль...</span>";
+          placeholder_text = "<span foreground='#a6adc8'>Введите пароль...</span>";
 
           # Анимация/тень
           shadow_passes = 2;

@@ -12,14 +12,14 @@
 
       x = { fraction = 0.5; };
       y = { fraction = 0.3; };
-      width = { fraction = 0.3; };
+      width = { absolute = 460; };
       hideIcons = false;
       ignoreExclusiveZones = false;
       layer = "overlay";
       hidePluginInfo = true;
       closeOnClick = true;
       showResultsImmediately = false;
-      maxEntries = null;
+      maxEntries = 8;
     };
 
     extraConfigFiles = {

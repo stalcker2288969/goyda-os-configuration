@@ -1,0 +1,132 @@
+/* Goyda Orbit — instrument panel, Catppuccin night colors. */
+@define-color base #181825;
+@define-color text #cdd6f4;
+@define-color muted #929ab7;
+@define-color teal #94e2d5;
+@define-color lilac #b4befe;
+@define-color rose #f38ba8;
+
+* {
+  border: none;
+  min-height: 0;
+  font-family: "JetBrainsMono Nerd Font", "Noto Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+window#waybar {
+  background: transparent;
+  color: @text;
+}
+
+#custom-launcher,
+#workspaces,
+#window,
+#clock,
+#telemetry,
+#status,
+#tray,
+#custom-notifications,
+#custom-power {
+  background-color: rgba(24, 24, 37, 0.91);
+  border: 1px solid rgba(180, 190, 254, 0.22);
+  border-radius: 11px;
+  margin: 0;
+  padding: 0 7px;
+}
+
+#custom-launcher {
+  background-image: linear-gradient(135deg, #94e2d5, #b4befe);
+  color: #181825;
+  font-size: 19px;
+  padding: 0 12px 0 10px;
+}
+
+#workspaces {
+  padding: 3px;
+}
+#workspaces button {
+  color: @muted;
+  background: transparent;
+  border-radius: 7px;
+  box-shadow: none;
+  text-shadow: none;
+  min-width: 20px;
+  padding: 0 4px;
+  margin: 0 2px;
+}
+#workspaces button:hover {
+  color: @text;
+  background-color: rgba(180, 190, 254, 0.16);
+}
+#workspaces button.active {
+  background-image: linear-gradient(135deg, #94e2d5, #b4befe);
+  color: #11111b;
+}
+#workspaces button.visible {
+  color: @teal;
+}
+#workspaces button.active.visible {
+  color: #11111b;
+}
+#workspaces button.urgent {
+  background: @rose;
+  color: @base;
+}
+#workspaces button.special {
+  color: #cba6f7;
+}
+
+#window { color: @muted; padding: 0 11px; }
+window#waybar.empty #window { background: transparent; border-color: transparent; padding: 0; }
+#clock { color: @text; padding: 0 12px; }
+#clock, #status, #telemetry { border-bottom-color: rgba(148, 226, 213, 0.68); }
+
+#cpu, #memory, #mpris, #custom-telemetry,
+#network, #bluetooth, #pulseaudio, #battery,
+#idle_inhibitor, #language {
+  padding: 0 5px;
+  border-radius: 7px;
+}
+#telemetry, #status { padding: 2px 4px; }
+#custom-telemetry { color: @lilac; }
+#cpu, #memory { color: @teal; }
+#mpris { color: #cba6f7; }
+#network, #bluetooth { color: #89b4fa; }
+#pulseaudio { color: @lilac; }
+#battery { color: #a6e3a1; }
+#battery.warning:not(.charging) { color: #f9e2af; }
+#battery.critical:not(.charging), #pulseaudio.muted, #network.disconnected { color: @rose; }
+#idle_inhibitor { color: @muted; }
+#idle_inhibitor.activated { color: #f9e2af; }
+#language { color: @text; }
+#tray { padding: 0 7px; }
+#custom-notifications { color: @teal; padding: 0 11px 0 9px; }
+#custom-notifications.notification { color: #f9e2af; }
+#custom-notifications.dnd-notification,
+#custom-notifications.dnd-none { color: @muted; }
+#custom-power { color: @rose; padding: 0 12px 0 10px; }
+
+#custom-launcher:hover,
+#custom-notifications:hover,
+#custom-power:hover,
+#clock:hover,
+#custom-telemetry:hover,
+#cpu:hover, #memory:hover, #mpris:hover,
+#network:hover, #bluetooth:hover, #pulseaudio:hover,
+#idle_inhibitor:hover, #language:hover {
+  background-color: #313244;
+}
+
+window#waybar.goyda-compact * { font-size: 11px; }
+window#waybar.goyda-compact #custom-launcher { font-size: 17px; padding: 0 8px; }
+window#waybar.goyda-compact #workspaces button { min-width: 16px; padding: 0 3px; margin: 0 1px; }
+window#waybar.goyda-compact #clock { padding: 0 8px; }
+
+tooltip {
+  color: @text;
+  background-color: #181825;
+  border: 1px solid #45475a;
+  border-radius: 10px;
+}
+tooltip label { padding: 5px; }

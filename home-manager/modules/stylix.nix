@@ -27,13 +27,14 @@
       wofi.enable = false;
       hyprland.enable = false;
       hyprlock.enable = false;
+      fuzzel.enable = false;
+      swaync.enable = false;
       cava.enable = false;
       gtk.enable = true;
     };
 
     cursor = {
-      name = "Catppuccin-Macchiato-Dark-Cursors";
-      size = 24;
+      inherit (themeSettings.cursor) name size;
       package = pkgs.catppuccin-cursors.macchiatoDark;
     };
 
@@ -69,5 +70,12 @@
     };
     
     image = themeSettings.wallpaper;
+  };
+
+  # The same package contains both Xcursor and Hyprcursor assets.
+  home.pointerCursor = {
+    gtk.enable = true;
+    x11.enable = true;
+    hyprcursor.enable = true;
   };
 }
