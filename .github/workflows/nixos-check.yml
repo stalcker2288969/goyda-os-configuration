@@ -21,16 +21,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: cachix/install-nix-action@v31
-      - name: Evaluate every system and Home Manager configuration
-        run: |
-          nix flake check --no-build --show-trace
-          for host in goyda-os goyda-os-recovery goyda-os-vpn-fallback; do
-            nix eval --show-trace --raw ".#nixosConfigurations.$host.config.system.build.toplevel.drvPath"
-            echo
-          done
-          nix eval --show-trace --raw .#homeConfigurations.stalcker.activationPackage.drvPath
-          echo
+      - name: Evaluate all flake outputs
+        run: nix flake check --no-build --show-trace
+      - name: Evaluate normal system independently
+        if: ${{ !cancelled() }}
+        run: nix eval --show-trace --raw .#nixosConfigurations.goyda-os.config.system.build.toplevel.drvPath
+      - name: Evaluate VPN fallback independently
+        if: ${{ !cancelled() }}
+        run: nix eval --show-trace --raw .#nixosConfigurations.goyda-os-vpn-fallback.config.system.build.toplevel.drvPath
+      - name: Evaluate recovery independently
+        if: ${{ !cancelled() }}
+        run: nix eval --show-trace --raw .#nixosConfigurations.goyda-os-recovery.config.system.build.toplevel.drvPath
+      - name: Evaluate standalone Home Manager independently
+        if: ${{ !cancelled() }}
+        run: nix eval --show-trace --raw .#homeConfigurations.stalcker.activationPackage.drvPath
       - name: Verify generated Hyprland Lua with the actual compositor
+        if: ${{ !cancelled() }}
         run: |
           nix eval --raw '.#nixosConfigurations.goyda-os.config.home-manager.users.stalcker.xdg.configFile."hypr/hyprland.lua".text' > "$RUNNER_TEMP/hyprland.lua"
           compositor=$(nix build --no-link --print-out-paths .#nixosConfigurations.goyda-os.config.programs.hyprland.package)

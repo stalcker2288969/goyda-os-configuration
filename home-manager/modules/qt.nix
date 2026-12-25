@@ -3,12 +3,6 @@
     papirus-icon-theme
     pcmanfm-qt
   ];
-  qt = {
-    enable = true;
-    platformTheme.name = "gtk3";
-    style = {
-      package = pkgs.adwaita-qt;
-      name = "adwaita-dark";
-    };
-  };
+  # Stylix owns Qt platformTheme and style (qtct + its generated theme).
+  # Defining them independently conflicts with the Home Manager module.
 }

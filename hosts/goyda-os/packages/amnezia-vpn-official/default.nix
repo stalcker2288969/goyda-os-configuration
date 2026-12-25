@@ -7,7 +7,7 @@
   harfbuzz, libkrb5, libxkbcommon, gtk3, gdk-pixbuf, pango, cairo, atk,
   libx11, libxcb, libxcb-util, libxcb-image, libxcb-keysyms, libxcb-render-util,
   libxcb-wm, libxcb-cursor, libxext, libxrender, libxi, libxrandr, libxfixes,
-  libxcursor, libsm, libice, libsecret, openssl, cups, alsa-lib, libpulse,
+  libxcursor, libsm, libice, libsecret, openssl, cups, alsa-lib, libpulseaudio,
   iproute2, iptables, procps, gawk, coreutils, gnugrep, gnused, bash,
   wireguard-tools, amneziawg-tools,
 }:
@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
     harfbuzz libkrb5 libxkbcommon gtk3 gdk-pixbuf pango cairo atk
     libx11 libxcb libxcb-util libxcb-image libxcb-keysyms libxcb-render-util
     libxcb-wm libxcb-cursor libxext libxrender libxi libxrandr libxfixes
-    libxcursor libsm libice libsecret openssl cups alsa-lib libpulse
+    libxcursor libsm libice libsecret openssl cups alsa-lib libpulseaudio
   ];
 
   unpackPhase = ''
