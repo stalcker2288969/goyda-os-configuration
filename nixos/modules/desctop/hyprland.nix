@@ -1,12 +1,27 @@
-{ config, pkgs, themeSettings, ... }: {
+{ pkgs, ... }:
+{
   programs.hyprland = {
     enable = true;
     xwayland.enable = true;
-    withUWSM = true;
+    # Only one session manager should own graphical-session.target.
+    withUWSM = false;
   };
-  
+
+  # X11 greeter; Hyprland itself remains a Wayland session.
+  # Xfce is an independent selectable rescue desktop.
+  services.xserver = {
+    enable = true;
+    desktopManager.xfce.enable = true;
+  };
+  services.displayManager = {
+    defaultSession = "hyprland";
+    sddm = {
+      enable = true;
+      wayland.enable = false;
+    };
+  };
+
   environment.systemPackages = with pkgs; [
-    # базовое окружение
     kitty
     nautilus
     wofi
@@ -16,72 +31,21 @@
     swaybg
     networkmanagerapplet
     libnotify
-
-    qt6.qtwayland
-    libsForQt5.qtwayland
-
-    # обязательные зависимости для HyprPanel
-    wireplumber
-    libgtop
-    bluez
-    bluez-tools
-    networkmanager
-    dart-sass
-    upower
-    gvfs
-    gtksourceview3
-    libsoup_3
+    hyprpolkitagent
+    hyprlock
     brightnessctl
+  ];
 
-    # SDDM Catppuccin
-    (catppuccin-sddm.override {
-      flavor = "mocha";
-      accent = "mauve";
-      background = "${themeSettings.lockWallpaper}";
-    })
+  # Hyprland's NixOS module already installs the Hyprland portal.
+  xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+  xdg.portal.config.hyprland.default = [ "hyprland" "gtk" ];
+  xdg.portal.xdgOpenUsePortal = true;
 
-    ];
+  security.polkit.enable = true;
+  systemd.packages = [ pkgs.hyprpolkitagent ];
+  # The Home Manager module alone does not register PAM authentication.
+  security.pam.services.hyprlock = { };
 
-  xdg.portal = {
-    enable = true;
-    xdgOpenUsePortal = true;
-    extraPortals = [
-      pkgs.xdg-desktop-portal-hyprland
-      pkgs.xdg-desktop-portal-gtk
-    ];
-    config = {
-      common = {
-        default = [ "gtk" ];
-      };
-      hyprland = {
-        default = [ "hyprland" "gtk" ]; # Hyprland отвечает за экраны, GTK — за файлы/диалоги
-      };
-    };
-  };
-
-  # Важно: SDDM должен быть настроен на запуск Hyprland
-  services.displayManager.sddm = {
-      enable = true;
-      wayland.enable = true;
-
-      theme = "catppuccin-mocha-mauve";
-
-      extraPackages = [
-        (pkgs.catppuccin-sddm.override {
-          flavor = "mocha";
-          accent = "mauve";
-          background = "${themeSettings.lockWallpaper}";
-        })
-      ];
-  };
-
-  # Обязателен для Wayland + Hyprland
-  environment.sessionVariables = {
-    NIXOS_OZONE_WL = "1";
-    
-    WLR_NO_HARDWARE_CURSORS = "1";
-  };
-
-  # Включение аппаратного ускорения (если доступно)
+  environment.sessionVariables.NIXOS_OZONE_WL = "1";
   hardware.graphics.enable = true;
 }

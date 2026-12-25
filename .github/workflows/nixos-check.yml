@@ -1,0 +1,71 @@
+name: NixOS configuration validation
+
+on:
+  push:
+    branches: [ main, 'recovery/**' ]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      build_system:
+        description: Build the entire normal system closure (larger download)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  evaluation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - name: Evaluate every system and Home Manager configuration
+        run: |
+          nix flake check --no-build --show-trace
+          for host in goyda-os goyda-os-recovery goyda-os-vpn-fallback; do
+            nix eval --show-trace --raw ".#nixosConfigurations.$host.config.system.build.toplevel.drvPath"
+            echo
+          done
+          nix eval --show-trace --raw .#homeConfigurations.stalcker.activationPackage.drvPath
+          echo
+      - name: Verify generated Hyprland Lua with the actual compositor
+        run: |
+          nix eval --raw '.#nixosConfigurations.goyda-os.config.home-manager.users.stalcker.xdg.configFile."hypr/hyprland.lua".text' > "$RUNNER_TEMP/hyprland.lua"
+          compositor=$(nix build --no-link --print-out-paths .#nixosConfigurations.goyda-os.config.programs.hyprland.package)
+          export XDG_RUNTIME_DIR=$(mktemp -d)
+          "$compositor/bin/Hyprland" --verify-config --config "$RUNNER_TEMP/hyprland.lua"
+
+  amnezia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - name: Build vendor package and inspect service
+        run: |
+          package=$(nix build --no-link --print-out-paths .#amnezia-vpn-official -L)
+          test -x "$package/bin/AmneziaVPN"
+          test -x "$package/bin/AmneziaVPN-service"
+          grep -F "ExecStart=$package/bin/AmneziaVPN-service" "$package/lib/systemd/system/AmneziaVPN.service"
+          ldd "$package/share/amnezia-vpn/bin/AmneziaVPN" | tee "$RUNNER_TEMP/amnezia-ldd.txt"
+          ! grep -q 'not found' "$RUNNER_TEMP/amnezia-ldd.txt"
+
+  recovery-system:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - name: Build the complete rescue configuration
+        run: nix build --no-link .#nixosConfigurations.goyda-os-recovery.config.system.build.toplevel -L
+
+  full-system:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.build_system }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - run: nix build --no-link .#nixosConfigurations.goyda-os.config.system.build.toplevel -L

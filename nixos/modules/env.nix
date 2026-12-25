@@ -1,10 +1,8 @@
 {
-  environment.sessionVariables = rec {
+  # Extend the normal system PATH instead of replacing it in a DM session.
+  environment.localBinInPath = true;
+  environment.sessionVariables = {
     TERMINAL = "kitty";
     EDITOR = "code";
-    XDG_BIN_HOME = "$HOME/.local/bin";
-    PATH = [
-      "${XDG_BIN_HOME}"
-    ];
   };
 }

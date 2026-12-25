@@ -1,5 +1,13 @@
-{ pkgs, ... }: {
-  nixpkgs.config.allowUnfree = true;
+{ pkgs, inputs, ... }:
+let
+  # Keep the verified latest .NET SDKs in a single environment. The old
+  # .NET 8/9 release lines are past support; do not allow insecure packages.
+  dotnet = with pkgs.dotnetCorePackages; combinePackages [ sdk_10_0-bin sdk_11_0-bin ];
+  # The locked unstable Rider 2026.2.4 is marked vulnerable. The already
+  # locked master recipe provides 2026.3.2 without the insecure override.
+  # Use this recipe with the main pkgs dependencies (not master's entire pkgs).
+  rider = pkgs.callPackage (inputs.nixpkgs-master.outPath + "/pkgs/by-name/ri/rider/package.nix") { };
+in {
 
   home.packages = with pkgs; [
     ollama
@@ -22,11 +30,8 @@
     #vesktop
 
      # .NET / Rider Development
-    #jetbrains.rider
-    (with dotnetCorePackages; combinePackages [
-      sdk_8_0
-      sdk_9_0
-    ])
+    rider
+    dotnet
     mono
 
     # CLI utils
@@ -72,6 +77,6 @@
 
   # Важные переменные окружения
   home.sessionVariables = {
-    DOTNET_ROOT = "${with pkgs.dotnetCorePackages; combinePackages [ sdk_8_0 sdk_9_0 ]}/share/dotnet";
+    DOTNET_ROOT = "${dotnet}/share/dotnet";
   };
 }

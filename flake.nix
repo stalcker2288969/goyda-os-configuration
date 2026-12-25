@@ -3,11 +3,8 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    # Used only for the newer Rider recipe, not an independent runtime stack.
     nixpkgs-master.url = "github:nixos/nixpkgs/master";
-    
-    apple-fonts.url = "github:Lyndeno/apple-fonts.nix";
- 
-    caffyne-shell.url = "github:caffyne-org/caffyne-shell";
 
     home-manager = {
       url = "github:nix-community/home-manager/master";
@@ -20,7 +17,7 @@
     };
   };
 
-  outputs = { self, nixpkgs, home-manager, apple-fonts, caffyne-shell, ... }@inputs:
+  outputs = { nixpkgs, home-manager, ... }@inputs:
   let
     system = "x86_64-linux";
     homeStateVersion = "25.05"; 
@@ -30,40 +27,53 @@
       wallpaper = ./assets/wallpapers/tahu26.jpg;
       lockWallpaper = ./assets/wallpapers/tahu26.jpg;
     };
-    hosts = [
-    
-      { hostname = "goyda-os"; stateVersion = "25.05"; }
-    ];
+    hostname = "goyda-os";
+    stateVersion = "25.05";
 
-    makeSystem = { hostname, stateVersion }: nixpkgs.lib.nixosSystem {
+    # Keep these two state versions; they are data compatibility settings,
+    # not the nixpkgs/Home Manager package versions.
+    makeSystem = { recovery ? false, amneziaSource ? "official" }: nixpkgs.lib.nixosSystem {
       system = system;
 
       specialArgs = {
         inherit
           inputs
           stateVersion
+          homeStateVersion
           hostname
           user
           desctop
+          recovery
           themeSettings;
       };
 
 
       modules = [
         ./hosts/${hostname}/configuration.nix
-      ];
+        { goyda.amnezia.source = amneziaSource; }
+      ] ++ nixpkgs.lib.optional recovery ({ lib, ... }: {
+        # This output can be built even if the VPN or Home Manager fails.
+        programs.amnezia-vpn.enable = lib.mkForce false;
+        programs.steam.enable = lib.mkForce false;
+        services.transmission.enable = lib.mkForce false;
+        services.displayManager.defaultSession = lib.mkForce "xfce";
+      });
     };
 
   in {
-    nixosConfigurations = nixpkgs.lib.foldl' (configs: host:
-      configs // {
-        "${host.hostname}" = makeSystem {
-          inherit (host) hostname stateVersion;
-        };
-      }) {} hosts;
+    nixosConfigurations = {
+      goyda-os = makeSystem { };
+      goyda-os-vpn-fallback = makeSystem { amneziaSource = "nixpkgs"; };
+      goyda-os-recovery = makeSystem { recovery = true; };
+    };
 
+    packages.${system}.amnezia-vpn-official =
+      nixpkgs.legacyPackages.${system}.callPackage ./hosts/goyda-os/packages/amnezia-vpn-official { };
+
+    # Kept for independent evaluation; on this NixOS host use nixos-rebuild,
+    # which activates Home Manager together with the system.
     homeConfigurations.${user} = home-manager.lib.homeManagerConfiguration {
-      pkgs = nixpkgs.legacyPackages.${system};
+      pkgs = import nixpkgs { inherit system; config.allowUnfree = true; };
 
       extraSpecialArgs = {
           inherit
@@ -71,7 +81,6 @@
             homeStateVersion
             user
             desctop
-            caffyne-shell
             themeSettings;
       };
 

@@ -1,2 +1,131 @@
-# goyda-os-configuration
+# GoydaOS — NixOS configuration
+
+## Recovery after the Hyprland update (December 2026)
+
+The `nixos-unstable` revision in `flake.lock` already contains Hyprland 0.57.2.
+Since 0.57, Hyprland only reads Lua configuration. Home Manager now generates
+`~/.config/hypr/hyprland.lua` from `home-manager/hyprland/hyprland.lua` and is
+activated by `nixos-rebuild` itself. The existing NixOS and Home Manager
+`stateVersion = "25.05"` values are retained.
+
+### Outputs
+
+| Output | Purpose |
+| --- | --- |
+| `goyda-os` | Normal system: Hyprland, Home Manager, Rider, official AmneziaVPN 5.1.1.10 |
+| `goyda-os-vpn-fallback` | Same desktop with nixpkgs AmneziaVPN and the 1100/1103 key-format workaround |
+| `goyda-os-recovery` | Same disks and user, rescue system with Xfce by default, without Home Manager activation, Steam, Transmission service or AmneziaVPN |
+
+All three outputs use the same physical host, `goyda-os`; hardware and
+partition configuration is unchanged. Xfce is also available in the normal
+configuration. SDDM uses its default theme and X11 greeter; Hyprland itself
+still runs on Wayland. Automatic cleanup of old generations is disabled.
+Firefox and Telegram are opened manually instead of immediately at login.
+
+## Safe installation on NixOS
+
+These commands run on NixOS, **not Windows**. Start with a TTY
+(`Ctrl+Alt+F3`) or choose an older working NixOS generation at boot. Copy or
+check out the updated configuration in your flake directory and use Bash for
+the examples. `path:` includes new files even if they are not tracked by Git.
+
+```bash
+cd ~/flake
+nix flake check "path:$(pwd)" --no-build --show-trace
+nixos-rebuild build --flake "path:$(pwd)#goyda-os" --show-trace
+```
+
+Only if the build succeeds, try the new configuration temporarily from a TTY:
+
+```bash
+sudo nixos-rebuild test --flake "path:$(pwd)#goyda-os"
+```
+
+Select the regular **Hyprland** session in SDDM. `Super+Q` opens Kitty,
+`Super+Tab` opens AnyRun, `Super+R` opens Wofi. If Hyprland fails, choose
+**Xfce** in SDDM instead. Once validated, persist the generation:
+
+```bash
+sudo nixos-rebuild switch --flake "path:$(pwd)#goyda-os"
+```
+
+If the official VPN package or another Home Manager package fails to build,
+recover the desktop without it:
+
+```bash
+nixos-rebuild build --flake "path:$(pwd)#goyda-os-recovery" --show-trace
+sudo nixos-rebuild boot --flake "path:$(pwd)#goyda-os-recovery"
+sudo reboot
+```
+
+To try the patched nixpkgs VPN instead, replace `goyda-os` with
+`goyda-os-vpn-fallback` in the build/test commands. Do not run `nix flake update`
+until a working system has been verified. If necessary, select an older
+generation in the systemd-boot menu or run `sudo nixos-rebuild switch --rollback`
+from a TTY.
+
+### Login diagnostics
+
+```bash
+systemctl status display-manager.service
+journalctl -b -u display-manager.service --no-pager -n 150
+journalctl -b -u home-manager-stalcker.service --no-pager -n 150
+journalctl --user -b --no-pager -n 150
+ls -l ~/.config/hypr/hyprland.lua
+Hyprland --verify-config --config ~/.config/hypr/hyprland.lua
+```
+
+If Home Manager reports a collision with an unmanaged generated file, back
+up **only that file** (and any existing `.hm-backup` with a distinct name) and
+retry. Do not delete the configuration directory or all user data. Do not run
+standalone `home-manager switch` in parallel with integrated Home Manager.
+
+## AmneziaVPN
+
+The official release 5.1.1.10 is downloaded by Nix using the published SHA-256;
+the installer is not executed. The derivation unpacks the vendor's Qt runtime
+without mixing it with Nixpkgs Qt plugins. The interface uses XWayland/XCB and
+must be launched as the normal user. The standard NixOS program module
+registers the root daemon, DNS service and systemd boot target, so manual
+`sudo AmneziaVPN-service` is unnecessary. Two wg-quick symlinks accommodate
+the official binary's hard-coded helper lookup.
+
+```bash
+systemctl is-enabled AmneziaVPN.service
+systemctl is-active AmneziaVPN.service
+systemctl status AmneziaVPN.service
+journalctl -b -u AmneziaVPN.service --no-pager -n 150
+AmneziaVPN
+```
+
+1103 means that an API configuration request timed out. The official binary
+uses the vendor's API configuration rather than nixpkgs' reconstructed keys;
+the source fallback also removes a stray escaped newline from the AGW PEM
+keys. This targets the reported NixOS issue, but an ISP, expired subscription,
+API outage or connection limit can also cause 1103. Do not paste your VPN key
+or account details into public logs or erase all application data as a first
+troubleshooting step. Export a backup before re-importing a connection.
+
+References:
+- [Hyprland 0.57 release](https://hypr.land/news/update57/)
+- [Hyprland Lua configuration](https://wiki.hypr.land/0.57.0/configuring/start/)
+- [AmneziaVPN 5.1.1.10 official release](https://github.com/amnezia-vpn/amnezia-client/releases/tag/5.1.1.10)
+- [Nixpkgs issue #474746 (1103 workaround)](https://github.com/NixOS/nixpkgs/issues/474746)
+- [Amnezia error codes](https://docs.amnezia.org/troubleshooting/error-codes/)
+- [MIT packaging reference](https://github.com/terrentii/amnezia_vpn_nix)
+
+## Development packages
+
+The locked unstable Rider 2026.2.4 is marked insecure (Nixpkgs issue #590447).
+The recipe for Rider 2026.3.2 is taken from the already locked nixpkgs master
+revision and uses dependencies from the main package set. No insecure-package
+whitelist is enabled. The combined SDK environment now uses .NET 10 LTS and
+.NET 11. Older target frameworks may need a per-project development environment.
+
+## Linux CI
+
+GitHub Actions evaluates the normal, fallback and recovery configurations,
+validates the generated Lua using the actual Hyprland binary, and builds the
+official Amnezia package and the complete recovery system. A normal system closure build can be dispatched
+manually. CI cannot test a real login, GPU, network, or VPN account.
 

@@ -44,6 +44,7 @@
           "pulseaudio",
           "battery",
           "hyprland/language",
+          "tray",
           "clock",
           "custom/menu"
         ]
