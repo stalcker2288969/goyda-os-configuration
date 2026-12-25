@@ -39,7 +39,8 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           nix eval --raw '.#nixosConfigurations.goyda-os.config.home-manager.users.stalcker.xdg.configFile."hypr/hyprland.lua".text' > "$RUNNER_TEMP/hyprland.lua"
-          compositor=$(nix build --no-link --print-out-paths .#nixosConfigurations.goyda-os.config.programs.hyprland.package)
+          nix build --no-link .#nixosConfigurations.goyda-os.config.programs.hyprland.package
+          compositor=$(nix eval --raw .#nixosConfigurations.goyda-os.config.programs.hyprland.package.outPath)
           export XDG_RUNTIME_DIR=$(mktemp -d)
           "$compositor/bin/Hyprland" --verify-config --config "$RUNNER_TEMP/hyprland.lua"
 
@@ -68,7 +69,8 @@ jobs:
         run: nix build --no-link .#nixosConfigurations.goyda-os-recovery.config.system.build.toplevel -L
 
   full-system:
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.build_system }}
+    needs: [evaluation, amnezia]
+    if: ${{ github.event_name == 'push' || github.event_name == 'pull_request' || inputs.build_system }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:

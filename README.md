@@ -126,6 +126,7 @@ whitelist is enabled. The combined SDK environment now uses .NET 10 LTS and
 
 GitHub Actions evaluates the normal, fallback and recovery configurations,
 validates the generated Lua using the actual Hyprland binary, and builds the
-official Amnezia package and the complete recovery system. A normal system closure build can be dispatched
-manually. CI cannot test a real login, GPU, network, or VPN account.
+official Amnezia package and the complete recovery system. After evaluation
+and Amnezia succeed, pushes and pull requests also build the normal system
+closure. CI cannot test a real login, GPU, network, or VPN account.
 
