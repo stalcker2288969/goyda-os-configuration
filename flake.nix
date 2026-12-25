@@ -3,7 +3,8 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-
+    nixpkgs-master.url = "github:nixos/nixpkgs/master";
+    
     apple-fonts.url = "github:Lyndeno/apple-fonts.nix";
  
     caffyne-shell.url = "github:caffyne-org/caffyne-shell";
