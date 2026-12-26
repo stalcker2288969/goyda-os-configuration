@@ -181,6 +181,22 @@
         "type": "github"
       }
     },
+    "nixpkgs-anki": {
+      "locked": {
+        "lastModified": 1797460341,
+        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "type": "github"
+      }
+    },
     "nixpkgs-master": {
       "locked": {
         "lastModified": 1798200533,
@@ -226,6 +242,7 @@
       "inputs": {
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",
+        "nixpkgs-anki": "nixpkgs-anki",
         "nixpkgs-master": "nixpkgs-master",
         "stylix": "stylix"
       }

@@ -1,4 +1,4 @@
-{ pkgs, themeSettings, ... }:
+{ config, ... }:
 {
   programs.hyprlock = {
     enable = true;
@@ -29,7 +29,7 @@
         {
           monitor = "";
 
-          path = "${themeSettings.lockWallpaper}";
+          path = "${config.xdg.stateHome}/goyda-orbit/wallpaper.png";
 
           blur_passes = 3;
           blur_size = 8;

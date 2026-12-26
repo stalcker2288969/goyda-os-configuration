@@ -1,15 +1,14 @@
-{ pkgs, themeSettings, ... }:
-
+{ config, ... }:
 {
-  home.packages = [
-    pkgs.hyprpaper
-  ];
+  home.packages = [ config.services.hyprpaper.package ];
 
-  xdg.configFile."hypr/hyprpaper.conf".text = ''
-    wallpaper {
-      monitor =
-      path = ${themeSettings.wallpaper}
-      fit_mode = cover
-    }
-  '';
+  services.hyprpaper = {
+    enable = true;
+    systemdTarget = "hyprland-session.target";
+    settings.wallpaper = [{
+      monitor = "";
+      path = "${config.xdg.stateHome}/goyda-orbit/wallpaper.png";
+      fit_mode = "cover";
+    }];
+  };
 }

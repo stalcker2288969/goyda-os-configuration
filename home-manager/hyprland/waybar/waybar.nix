@@ -18,21 +18,24 @@ let
     fixed-center = true;
     reload_style_on_change = true;
 
-    modules-left = [ "custom/launcher" "hyprland/workspaces" ];
+    modules-left = [ "image#launcher" "hyprland/workspaces" ];
     modules-center = [ "clock" ];
     modules-right = [
-      "group/telemetry"
+      "mpris"
+      "custom/telemetry"
       "group/status"
       "tray"
       "custom/notifications"
+      "custom/controls"
       "custom/power"
     ];
 
-    "custom/launcher" = {
-      format = "";
-      tooltip-format = "Launch applications · Super+Space\nRight click: quick settings";
+    "image#launcher" = {
+      path = "${pkgs.nixos-icons}/share/icons/hicolor/64x64/apps/nix-snowflake.png";
+      size = 24;
+      tooltip = false;
       on-click = "fuzzel";
-      on-click-right = "goyda-controls";
+      on-click-middle = "goyda-controls";
     };
     "hyprland/workspaces" = {
       all-outputs = false;
@@ -54,30 +57,15 @@ let
       format-alt = "{:%d.%m.%Y}";
       tooltip-format = "<big>{:%A, %d %B %Y}</big>\n<tt>{calendar}</tt>";
     };
-    "group/telemetry" = {
-      orientation = "inherit";
-      drawer = {
-        transition-duration = 180;
-        transition-left-to-right = false;
-        children-class = "telemetry-child";
-      };
-      modules = [ "custom/telemetry" "cpu" "memory" "mpris" ];
-    };
     "custom/telemetry" = {
-      format = "󰓅";
-      tooltip-format = "Hover for system load and media\nClick: system monitor";
-      on-click = "kitty -e btop";
-    };
-    cpu = {
-      format = "󰍛 {usage}%";
-      interval = 3;
-      on-click = "kitty -e btop";
-    };
-    memory = {
-      format = "󰘚 {percentage}%";
-      interval = 5;
-      tooltip-format = "{used:0.1f} / {total:0.1f} GiB";
-      on-click = "kitty -e btop";
+      exec = "goyda-orbit status";
+      return-type = "json";
+      format = "{text}";
+      restart-interval = 5;
+      exec-on-event = false;
+      on-click = "goyda-orbit telemetry";
+      on-click-right = "kitty -e btop";
+      on-click-middle = "kitty -e btm";
     };
     mpris = {
       format = "󰎆";
@@ -167,6 +155,12 @@ let
       tooltip-format = "Session and power";
       on-click = "goyda-power";
     };
+    "custom/controls" = {
+      format = "󰒓";
+      tooltip-format = "Быстрые настройки · Super+D\nПКМ — коллекция обоев";
+      on-click = "goyda-controls";
+      on-click-right = "goyda-orbit wallpapers";
+    };
   };
 
   # Only the larger profile includes the continuously changing window title.
@@ -180,6 +174,7 @@ let
     name = "goyda-compact";
     output-dimensions = "width < 1600";
     clock = common.clock // { format = "{:%H:%M}"; };
+    "custom/telemetry" = common."custom/telemetry" // { exec = "goyda-orbit status --compact"; };
   };
 in {
   programs.waybar.enable = true;

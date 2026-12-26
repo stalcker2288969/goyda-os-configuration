@@ -2,18 +2,25 @@
 
 ## Goyda Orbit
 
-The Hyprland desktop uses a compact Catppuccin-inspired orbital panel, the
-`space-mocha.png` wallpaper, matching lock screen, and a single Macchiato
+The Hyprland desktop uses a compact Catppuccin-inspired orbital panel, a
+wallpaper gallery (initially `space-mocha.png`), a matching lock screen, and a single Macchiato
 cursor theme for Wayland, XWayland, GTK, Qt and Flatpak. Waybar selects its
 compact or wide layout per output, shows that output's workspaces, and hides
-unavailable battery / Bluetooth modules on desktops. Hover over the gauge
-icon to reveal CPU, memory and media controls. The bell opens the notification
-center, right-click toggles Do Not Disturb.
+unavailable battery / Bluetooth modules on desktops. The custom Python
+telemetry module shows CPU and memory use. Click it for live graphs, disk,
+temperature, network and process details. Right-click opens btop and
+middle-click opens bottom. The settings button opens a GTK quick-settings
+panel, right-click opens the wallpaper gallery. The bell opens the
+notification center, right-click toggles Do Not Disturb.
 
 | Shortcut | Action |
 | --- | --- |
-| Super+Space / Super+Tab | Fuzzel / AnyRun |
+| Super+Space | Fuzzel application launcher |
+| Super+R | Wofi backup launcher |
+| Super+Tab | Cycle windows |
 | Super+D | Quick settings, including screen information |
+| Super+W | Wallpaper gallery |
+| Super+G | Live system monitor |
 | Super+H | Keybind reference |
 | Super+N | Notifications |
 | Super+Shift+V | Clipboard history (last 80 entries) |
@@ -27,6 +34,33 @@ center, right-click toggles Do Not Disturb.
 Idle lock is enabled after 10 minutes and displays turn off after 15 minutes.
 The idle-inhibitor button in the panel is available when a display must stay
 awake. Clipboard history can be cleared from the quick settings menu.
+
+### Wallpaper selection
+
+Open the gallery with Super+W, click a preview, or import an image file.
+Imported files are copied to `~/Pictures/Wallpapers`, with their original
+contents preserved.
+Images from `assets/wallpapers` and `~/Pictures/Wallpapers` appear in the
+gallery. The selected image is stored in
+`$XDG_STATE_HOME/goyda-orbit/wallpaper.png` (normally
+`~/.local/state/goyda-orbit/wallpaper.png`) and applied to all outputs and
+Hyprlock. It survives login and NixOS rebuilds. The selector also has a CLI:
+
+```bash
+goyda-orbit wallpaper-set ~/Pictures/Wallpapers/image.jpg
+```
+
+### Terminal tools
+
+CPU and process monitors: `btop`, `btm`, `procs`. Storage: `duf`,
+`dust`, `yazi`. Everyday commands: `eza`, `bat`, `fd`, `jq`,
+`zoxide` (use `z` in Fish), `fastfetch`, `lazygit`, `tldr`,
+`hyperfine` and `tty-clock`.
+
+The currently locked Anki 26.11 recipe fails its offline dependency
+resolution. Until that recipe is fixed, the Anki application uses the
+previously verified nixpkgs revision (26.09.4) via the `nixpkgs-anki` input.
+All other applications continue to use the main package set.
 
 ### Reuse on another PC or laptop
 
@@ -100,7 +134,7 @@ sudo nixos-rebuild test --flake "path:$(pwd)#goyda-os"
 ```
 
 Select the regular **Hyprland** session in SDDM. `Super+Q` opens Kitty,
-`Super+Tab` opens AnyRun, `Super+R` opens Wofi. If Hyprland fails, choose
+`Super+Space` opens Fuzzel, `Super+R` opens Wofi. If Hyprland fails, choose
 **Xfce** in SDDM instead. Once validated, persist the generation:
 
 ```bash

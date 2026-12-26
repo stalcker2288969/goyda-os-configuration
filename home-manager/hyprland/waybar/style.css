@@ -19,14 +19,16 @@ window#waybar {
   color: @text;
 }
 
-#custom-launcher,
+#image.launcher,
 #workspaces,
 #window,
 #clock,
-#telemetry,
+#custom-telemetry,
+#mpris,
 #status,
 #tray,
 #custom-notifications,
+#custom-controls,
 #custom-power {
   background-color: rgba(24, 24, 37, 0.91);
   border: 1px solid rgba(180, 190, 254, 0.22);
@@ -35,11 +37,21 @@ window#waybar {
   padding: 0 7px;
 }
 
-#custom-launcher {
-  background-image: linear-gradient(135deg, #94e2d5, #b4befe);
-  color: #181825;
-  font-size: 19px;
-  padding: 0 12px 0 10px;
+#image.launcher {
+  background-color: #222334;
+  border-color: rgba(148, 226, 213, 0.65);
+  padding: 0 5px;
+  min-width: 26px;
+}
+#image.launcher button {
+  min-width: 26px;
+  min-height: 26px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  box-shadow: none;
 }
 
 #workspaces {
@@ -80,18 +92,18 @@ window#waybar {
 #window { color: @muted; padding: 0 11px; }
 window#waybar.empty #window { background: transparent; border-color: transparent; padding: 0; }
 #clock { color: @text; padding: 0 12px; }
-#clock, #status, #telemetry { border-bottom-color: rgba(148, 226, 213, 0.68); }
+#clock, #status, #custom-telemetry { border-bottom-color: rgba(148, 226, 213, 0.68); }
 
-#cpu, #memory, #mpris, #custom-telemetry,
 #network, #bluetooth, #pulseaudio, #battery,
 #idle_inhibitor, #language {
   padding: 0 5px;
   border-radius: 7px;
 }
-#telemetry, #status { padding: 2px 4px; }
-#custom-telemetry { color: @lilac; }
-#cpu, #memory { color: @teal; }
-#mpris { color: #cba6f7; }
+#status { padding: 2px 4px; }
+#custom-telemetry { color: @teal; padding: 0 9px; }
+#custom-telemetry.warning { color: #f9e2af; }
+#custom-telemetry.critical { color: @rose; }
+#mpris { color: #cba6f7; padding: 0 9px; }
 #network, #bluetooth { color: #89b4fa; }
 #pulseaudio { color: @lilac; }
 #battery { color: #a6e3a1; }
@@ -105,21 +117,23 @@ window#waybar.empty #window { background: transparent; border-color: transparent
 #custom-notifications.notification { color: #f9e2af; }
 #custom-notifications.dnd-notification,
 #custom-notifications.dnd-none { color: @muted; }
+#custom-controls { color: @lilac; padding: 0 10px; }
 #custom-power { color: @rose; padding: 0 12px 0 10px; }
 
-#custom-launcher:hover,
+#image.launcher:hover,
 #custom-notifications:hover,
+#custom-controls:hover,
 #custom-power:hover,
 #clock:hover,
 #custom-telemetry:hover,
-#cpu:hover, #memory:hover, #mpris:hover,
+#mpris:hover,
 #network:hover, #bluetooth:hover, #pulseaudio:hover,
 #idle_inhibitor:hover, #language:hover {
   background-color: #313244;
 }
 
 window#waybar.goyda-compact * { font-size: 11px; }
-window#waybar.goyda-compact #custom-launcher { font-size: 17px; padding: 0 8px; }
+window#waybar.goyda-compact #image.launcher { padding: 0 4px; }
 window#waybar.goyda-compact #workspaces button { min-width: 16px; padding: 0 3px; margin: 0 1px; }
 window#waybar.goyda-compact #clock { padding: 0 8px; }
 

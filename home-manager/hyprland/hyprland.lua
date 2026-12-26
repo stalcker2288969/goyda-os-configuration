@@ -11,8 +11,8 @@ end
 run("Q", "kitty")
 run("Return", "kitty")
 run("T", "nautilus")
-run("Tab", "anyrun")
-run("R", "wofi --show drun") -- alternative launcher
+bind("Tab", hl.dsp.window.cycle_next())
+run("R", "wofi --show drun") -- emergency launcher
 run("E", "code")
 run("B", "firefox")
 run("SHIFT + L", "hyprlock")
@@ -21,6 +21,8 @@ run("SPACE", "fuzzel")
 run("SHIFT + V", "goyda-clipboard")
 run("N", "swaync-client -t")
 run("D", "goyda-controls")
+run("W", "goyda-orbit wallpapers")
+run("G", "goyda-orbit telemetry")
 run("H", "kitty --class goyda-keys goyda-keys")
 bind("C", hl.dsp.window.close())
 bind("F", hl.dsp.window.fullscreen({ action = "toggle", mode = "fullscreen" }))
@@ -82,10 +84,9 @@ hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" 
 hl.on("hyprland.start", function()
     hl.exec_cmd("waybar")
     hl.exec_cmd("nm-applet")
-    hl.exec_cmd("hyprpaper")
     hl.exec_cmd('hyprctl setcursor "$XCURSOR_THEME" "$XCURSOR_SIZE"')
     hl.exec_cmd("systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP HYPRLAND_INSTANCE_SIGNATURE && systemctl --user start hyprpolkitagent.service")
-    -- Heavy apps are launched manually (Super+B / AnyRun).
+    -- Heavy apps are launched manually (Super+B / Fuzzel).
 end)
 
 hl.config({
@@ -140,5 +141,6 @@ hl.window_rule({
 hl.window_rule({ name = "suppress-maximize", match = { class = ".*" }, suppress_event = "maximize" })
 hl.window_rule({ name = "settings-dialogs", match = { class = "(kvantummanager|qt5ct|qt6ct|blueman-manager)" }, float = true })
 hl.window_rule({ name = "quick-settings", match = { class = "^(goyda-keys|org.pulseaudio.pavucontrol|pavucontrol|nm-connection-editor)$" }, float = true, center = true })
+hl.window_rule({ name = "orbit-panels", match = { class = "^org\\.goyda\\.Orbit\\.(Controls|Telemetry|Wallpapers)$" }, float = true, center = true })
 hl.window_rule({ name = "imv-floating", match = { class = "^imv$" }, float = true })
 hl.layer_rule({ name = "panel-glass", match = { namespace = "^goyda-(wide|compact)$" }, blur = true, ignore_alpha = 0.3 })

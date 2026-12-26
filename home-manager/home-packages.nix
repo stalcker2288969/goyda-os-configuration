@@ -7,6 +7,7 @@ let
   # locked master recipe provides 2026.3.2 without the insecure override.
   # Use this recipe with the main pkgs dependencies (not master's entire pkgs).
   rider = pkgs.callPackage (inputs.nixpkgs-master.outPath + "/pkgs/by-name/ri/rider/package.nix") { };
+  anki = inputs.nixpkgs-anki.legacyPackages.${pkgs.stdenv.hostPlatform.system}.anki;
 in {
 
   home.packages = with pkgs; [
@@ -38,7 +39,21 @@ in {
     # CLI utils
     bc
     tree
+    tty-clock
     bottom
+    fastfetch
+    eza
+    bat
+    fd
+    jq
+    zoxide
+    yazi
+    duf
+    dust
+    procs
+    lazygit
+    tealdeer
+    hyperfine
     brightnessctl
     cliphist
     ffmpeg
@@ -46,7 +61,6 @@ in {
     fzf
     git-graph
     grimblast
-    btop
     ntfs3g
     mediainfo
     microfetch
@@ -75,6 +89,14 @@ in {
     bemoji
     nix-prefetch-scripts
   ];
+
+  programs.btop = {
+    enable = true;
+    settings = {
+      update_ms = 1000;
+      theme_background = false;
+    };
+  };
 
   # Важные переменные окружения
   home.sessionVariables = {

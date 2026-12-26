@@ -1,0 +1,110 @@
+/* Shared Orbit panels: status tiles, real wallpaper previews and live gauges. */
+@define-color surface #181825;
+@define-color card #222334;
+@define-color border #3d4059;
+@define-color text #cdd6f4;
+@define-color muted #9aa4c1;
+@define-color teal #94e2d5;
+@define-color lilac #b4befe;
+
+window.orbit-window {
+  background: @surface;
+  color: @text;
+  font-family: "Noto Sans", sans-serif;
+  font-size: 13px;
+}
+.orbit-window label { color: @text; }
+.orbit-window .heading {
+  font-size: 23px;
+  font-weight: 800;
+  color: @text;
+}
+.orbit-window .muted { font-size: 11px; color: @muted; }
+.orbit-window .header { padding-bottom: 12px; border-bottom: 1px solid @border; }
+.orbit-window button {
+  color: @text;
+  background: @card;
+  border: 1px solid @border;
+  border-radius: 12px;
+  box-shadow: none;
+  padding: 9px 10px;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+.orbit-window button:hover {
+  background: #313244;
+  border-color: @teal;
+}
+.orbit-window button:focus-visible { outline: 2px solid @teal; outline-offset: -2px; }
+.orbit-window .close {
+  border-radius: 10px;
+  padding: 6px;
+  min-width: 20px;
+  min-height: 20px;
+}
+.orbit-window .tile { padding: 11px; }
+.orbit-window .tile-icon {
+  font-family: "JetBrainsMono Nerd Font";
+  color: @teal;
+  font-size: 23px;
+}
+.orbit-window .tile-title { font-weight: 700; font-size: 13px; }
+.orbit-window .secondary { font-weight: 600; font-size: 12px; }
+.orbit-window .slider-card, .orbit-window .metric-card {
+  background: @card;
+  border: 1px solid @border;
+  border-radius: 12px;
+  padding: 12px;
+}
+.orbit-window .metric-number {
+  color: @teal;
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 27px;
+  font-weight: 800;
+}
+.orbit-window .metric-value, .orbit-window .network-line {
+  font-family: "JetBrainsMono Nerd Font";
+  color: @lilac;
+  font-weight: 700;
+}
+.orbit-window .sparkline {
+  color: @lilac;
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 13px;
+  min-height: 18px;
+}
+.orbit-window .process-table { font-family: "JetBrainsMono Nerd Font"; font-size: 12px; }
+.orbit-window progressbar trough, .orbit-window scale trough {
+  background: #11111b;
+  border-radius: 8px;
+  border: 1px solid #41445c;
+  min-height: 8px;
+}
+.orbit-window progressbar progress, .orbit-window scale highlight {
+  background: @teal;
+  border-radius: 7px;
+  min-height: 8px;
+}
+.orbit-window progressbar.memory progress { background: @lilac; }
+.orbit-window progressbar.disk progress { background: #f9e2af; }
+.orbit-window scale slider {
+  background: @teal;
+  border: 1px solid @teal;
+  border-radius: 9px;
+  min-width: 15px;
+  min-height: 15px;
+}
+.orbit-window .wall-card { padding: 6px; }
+.orbit-window .wall-card.selected {
+  border: 1px solid @teal;
+  box-shadow: inset 0 0 0 1px @teal;
+  background: #283b40;
+}
+.orbit-window .wall-preview {
+  border-radius: 8px;
+  background: #11111b;
+}
+.orbit-window scrollbar slider {
+  background: #575268;
+  border-radius: 6px;
+  min-width: 5px;
+}

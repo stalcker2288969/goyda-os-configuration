@@ -6,6 +6,7 @@
         ./hyprpicker.nix
         ./waybar/waybar.nix
         ./utilities.nix
+        ./orbit
         #./nwg-dock.nix
     ];
 }

@@ -67,37 +67,8 @@ let
 
   controls = pkgs.writeShellApplication {
     name = "goyda-controls";
-    runtimeInputs = with pkgs; [
-      fuzzel kitty btop pavucontrol networkmanagerapplet blueman
-      brightnessctl cliphist swaynotificationcenter
-    ];
     text = ''
-      actions=("Applications" "Clipboard" "Notifications" "Audio" "Network"
-        "Bluetooth" "System monitor" "Displays" "Keyboard shortcuts" "Clear clipboard history" "Power")
-      if compgen -G '/sys/class/backlight/*' >/dev/null; then
-        actions+=("Brightness +" "Brightness -")
-      fi
-      choice=$(printf '%s\n' "''${actions[@]}" |
-        fuzzel --dmenu --prompt "Orbit › " --lines 12) || exit 0
-      case "$choice" in
-        Applications) exec fuzzel ;;
-        Clipboard) exec goyda-clipboard ;;
-        Notifications) swaync-client -t ;;
-        Audio) exec pavucontrol ;;
-        Network) exec nm-connection-editor ;;
-        Bluetooth) exec blueman-manager ;;
-        "System monitor") exec kitty -e btop ;;
-        Displays) exec kitty --hold hyprctl monitors ;;
-        "Keyboard shortcuts") exec kitty --class goyda-keys goyda-keys ;;
-        "Clear clipboard history")
-          confirm=$(printf '%s\n' Cancel Clear |
-            fuzzel --dmenu --prompt "Clear history? " --lines 2) || exit 0
-          if [[ "$confirm" == Clear ]]; then cliphist wipe; fi
-          ;;
-        "Power") exec goyda-power ;;
-        "Brightness +") brightnessctl -c backlight set 10%+ ;;
-        "Brightness -") brightnessctl -c backlight -n 1 set 10%- ;;
-      esac
+      exec goyda-orbit controls
     '';
   };
 
@@ -109,8 +80,11 @@ let
 
       GOYDA ORBIT   /   SHORTCUTS
       ──────────────────────────────────────────────
-      SUPER + Space       Applications
-      SUPER + Tab / R     AnyRun / Wofi
+      SUPER + Space       Applications (Fuzzel)
+      SUPER + R           Backup launcher (Wofi)
+      SUPER + Tab         Cycle windows
+      SUPER + W           Wallpaper gallery
+      SUPER + G           System monitor
       SUPER + Q / Enter   Terminal
       SUPER + T           Files
       SUPER + D           Quick settings
@@ -144,17 +118,18 @@ in {
     enable = true;
     settings = {
       main = {
-        font = "Noto Sans:size=12";
+        font = "Noto Sans:size=14";
         terminal = "kitty";
         icons-enabled = true;
         icon-theme = "Papirus-Dark";
         layer = "overlay";
-        width = 34;
-        lines = 9;
-        horizontal-pad = 18;
-        vertical-pad = 12;
-        inner-pad = 8;
-        prompt = "Orbit › ";
+        width = 52;
+        lines = 12;
+        line-height = 30;
+        horizontal-pad = 24;
+        vertical-pad = 16;
+        inner-pad = 12;
+        prompt = "Приложения › ";
       };
       colors = {
         background = "181825fa";
@@ -167,9 +142,43 @@ in {
         selection-match = "b4befeff";
         border = "94e2d5ff";
       };
-      border = { width = 2; radius = 14; };
+      border = { width = 2; radius = 16; selection-radius = 8; };
     };
   };
+
+  xdg.configFile."wofi/config".text = ''
+    width=550
+    height=420
+    prompt=Приложения
+    allow_images=true
+    image_size=28
+    insensitive=true
+    matching=fuzzy
+    no_actions=true
+    term=kitty
+  '';
+  xdg.configFile."wofi/style.css".text = ''
+    window {
+      background: #181825;
+      border: 2px solid #94e2d5;
+      border-radius: 15px;
+      color: #cdd6f4;
+      font-family: "Noto Sans";
+      font-size: 14px;
+    }
+    #outer-box { padding: 14px; }
+    #input {
+      background: #222334;
+      color: #cdd6f4;
+      border: 1px solid #45475a;
+      border-radius: 9px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    #entry { border-radius: 9px; padding: 7px; }
+    #entry:selected { background: #313244; color: #94e2d5; }
+    #text { padding-left: 10px; }
+  '';
 
   services.cliphist = {
     enable = true;

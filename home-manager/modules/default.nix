@@ -7,7 +7,6 @@
     ./qt.nix
     ./vscode.nix
     ./fish.nix
-    ./anyrun.nix
     ./proton.nix
     ./flatpak-config.nix
     #./zen.nix

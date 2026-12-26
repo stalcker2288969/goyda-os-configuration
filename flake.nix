@@ -5,6 +5,9 @@
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     # Used only for the newer Rider recipe, not an independent runtime stack.
     nixpkgs-master.url = "github:nixos/nixpkgs/master";
+    # Anki 26.11 on the current unstable revision fails its offline wheel
+    # resolution. Keep the previously working Anki closure until it is fixed.
+    nixpkgs-anki.url = "github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6";
 
     home-manager = {
       url = "github:nix-community/home-manager/master";
@@ -25,7 +28,6 @@
     desctop = "hyprland"; 
     themeSettings = {
       wallpaper = ./assets/wallpapers/space-mocha.png;
-      lockWallpaper = ./assets/wallpapers/space-mocha.png;
       cursor = {
         name = "catppuccin-macchiato-dark-cursors";
         size = 24;
